@@ -1,0 +1,549 @@
+/* Import Font */
+/* Font sudah di-import di HTML */
+
+/* Variabel Palet Warna (Tema Merah Elegan) */
+:root {
+    --primary-color: #D90429; /* Merah yang kuat dan elegan */
+    --primary-hover: #B20021; /* Merah lebih gelap untuk hover */
+    --secondary-color: #2C3E50; /* Teks gelap */
+    --body-text: #555;
+    --bg-light: #F8F9FA; /* Latar belakang abu-abu sangat muda */
+    --white: #FFFFFF;
+    --shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* Reset dan Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--body-text);
+    background-color: var(--white);
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+}
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 80px 20px;
+}
+.bg-light {
+    background-color: var(--bg-light);
+}
+.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+/* Header & Navbar */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+    transition: padding 0.3s ease;
+}
+#navbar.scrolled {
+    padding: 15px 5%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+#navbar .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+}
+#navbar .logo img { height: 40px; margin-right: 10px; }
+#navbar nav ul { list-style: none; display: flex; }
+#navbar nav ul li { margin-left: 30px; }
+#navbar nav ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+#navbar nav ul li a:hover { color: var(--primary-color); }
+#navbar .btn-login { padding: 10px 25px; }
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* === BAGIAN BARU: Hero Section (Layout Berbeda) === */
+/* === BAGIAN BARU: Carousel Section === */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Tinggi 100% layar */
+    overflow: hidden; 
+}
+.carousel-inner {
+    display: flex; 
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s ease-in-out; 
+}
+.carousel-item {
+    min-width: 100%; 
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+.carousel-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Overlay gelap agar teks terbaca */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+}
+.carousel-caption {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 20px;
+}
+.carousel-caption h1 {
+    font-size: 3.5rem; /* Menggunakan font 'Playfair Display' */
+    color: var(--white);
+    margin-bottom: 15px;
+}
+.carousel-caption p {
+    font-size: 1.3rem;
+    font-family: var(--font-body); /* Menggunakan font 'Lato' */
+    margin-bottom: 30px;
+    color: var(--white);
+}
+/* Tombol di carousel akan otomatis berwarna merah karena class .btn */
+
+/* Tombol Kontrol Carousel */
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+}
+.carousel-control:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+.carousel-control.prev { left: 20px; }
+.carousel-control.next { right: 20px; }
+
+/* === BAGIAN BARU: Destinasi (Layout Card Berbeda) === */
+.destinasi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.destinasi-card {
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+.destinasi-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.destinasi-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 20px;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+    color: var(--white);
+}
+.destinasi-content h3 {
+    color: var(--white);
+    font-size: 1.8rem;
+}
+
+/* === BAGIAN BARU: About (Layout Split Screen) === */
+.about-section {
+    display: flex;
+    min-height: 450px;
+    background: var(--bg-light);
+}
+.about-content, .about-image {
+    flex-basis: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.about-image {
+    background-size: cover;
+    background-position: center;
+    padding: 0;
+}
+.about-content .section-title {
+    text-align: left;
+    margin-left: 0;
+    margin-bottom: 30px;
+}
+.about-content .section-title::after {
+    margin: 10px 0 0;
+}
+
+.about-content-centered p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify; /* <-- TAMBAHKAN BARIS INI */
+}
+
+/* === BAGIAN BARU: Testimonial (Layout 2-Kolom) === */
+.testimonial-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.testimonial-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    border-left: 5px solid var(--primary-color);
+}
+.testimonial-card p {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.testimonial-card h4 {
+    margin-bottom: 5px;
+}
+.testimonial-card span {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Blog Section (Mirip, tapi ganti font) */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.blog-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.blog-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.blog-card h3 { padding: 20px 20px 10px; }
+.blog-card p { padding: 0 20px 20px; }
+.blog-card a {
+    display: inline-block;
+    padding: 0 20px 20px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Section Tim (1 Orang) */
+.team-grid.single-member {
+    max-width: 350px; 
+    margin: 0 auto; 
+}
+.team-member {
+    background: var(--white);
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+.team-member img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+    margin-bottom: 15px;
+}
+.team-member h3 { margin-bottom: 5px; }
+.team-member p { margin-bottom: 15px; }
+.whatsapp-icon {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 25px;
+    background-color: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.whatsapp-icon:hover {
+    background-color: #128C7E;
+    transform: translateY(-3px);
+}
+.whatsapp-icon i { margin-right: 8px; font-size: 1.2rem; }
+
+/* === BAGIAN BARU: Contact & Map (Layout Terintegrasi) === */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+.contact-form-wrapper {
+    background: var(--bg-light);
+    padding: 30px;
+    border-radius: 10px;
+}
+.contact-form-wrapper h3 { margin-bottom: 20px; }
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: var(--font-body);
+}
+.contact-form button {
+    width: 100%;
+    border: none;
+}
+.contact-info-wrapper h3 {
+    margin-bottom: 20px;
+}
+.contact-info-wrapper p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.contact-info-wrapper i {
+    color: var(--primary-color);
+    margin-right: 15px;
+    width: 20px;
+}
+.map-container {
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.map-container iframe {
+    display: block;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+/* Tombol Kembali ke Atas */
+#toTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+#toTopBtn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+/* Halaman Login (Tema Merah) */
+.login-body {
+    background: linear-gradient(135deg, var(--primary-color), #c0392b); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.login-container {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+.login-form h2 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-body);
+}
+.login-form .btn { width: 100%; border: none; padding: 15px; margin-top: 10px; }
+.login-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.login-footer a { color: var(--primary-color); text-decoration: none; }
+.login-footer a:hover { text-decoration: underline; }
+
+/* ================================================= */
+/* === KODE UNTUK RESPONSIVE DESIGN (MEDIA QUERY) === */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    .section-title { font-size: 2.2rem; }
+    .container { padding: 50px 15px; }
+
+    /* --- Navbar & Menu Hamburger --- */
+    #navbar { padding: 15px 5%; }
+    #navbar.scrolled { padding: 15px 5%; }
+    .hamburger { display: block; }
+    #navbar nav { position: static; }
+    #navbar nav ul {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white);
+        position: absolute;
+        top: 74px; /* Sesuaikan */
+        left: 0;
+        padding: 10px 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #navbar nav.active ul { display: flex; }
+    #navbar nav ul li { margin: 10px 20px; text-align: center; }
+    
+    /* --- Carousel --- */
+.carousel {
+    height: 70vh; /* Kurangi tinggi di mobile */
+}
+.carousel-caption h1 {
+    font-size: 2.5rem;
+}
+.carousel-caption p {
+    font-size: 1.1rem;
+}
+.carousel-control {
+    padding: 10px;
+    font-size: 1rem;
+}
+
+    /* --- About Split Screen --- */
+    .about-section { flex-direction: column; }
+    .about-content { padding: 40px 20px; }
+    .about-content .section-title { text-align: center; }
+    .about-content .section-title::after { margin: 10px auto 0; }
+    .about-image { flex-basis: 300px; }
+
+    /* --- Testimonial 2-Kolom --- */
+    .testimonial-grid-2col { grid-template-columns: 1fr; }
+
+    /* --- Contact & Map Grid --- */
+    .contact-grid { grid-template-columns: 1fr; }
+    
+    /* --- Grid Layouts (Blog, Destinasi) --- */
+    .destinasi-grid, .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
